@@ -2,8 +2,23 @@
   "name": "@krypteragp/ethalys-sdk",
   "version": "2.0.0",
   "type": "module",
-  "description": "Official zero-dependency SDK and offline verifier for Ethalys (EHRKAN PQC + Ethalys + Akore MG).",
+  "description": "Official zero-dependency MCP Server, SDK, and offline verifier for Ethalys (EHRKAN PQC + Ethalys + Akore MG).",
   "main": "./sdk/ethalys-client.mjs",
-  "scripts": { "test": "node --test" },
+  "bin": {
+    "ethalys-mcp": "./mcp/server.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "ai-agents",
+    "payments",
+    "post-quantum",
+    "ethalys"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "mcp": "node ./mcp/server.mjs"
+  },
   "license": "MIT"
 }
