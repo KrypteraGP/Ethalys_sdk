@@ -9,7 +9,12 @@ Aduana determinista e idempotente protegida de serie por una arquitectura Fail-C
 2. **02 · Motor Determinista Ethalys:** Reglas deterministas e idempotentes para pagos, transferencias y envíos externos con recibos verificables offline (`/.well-known/agent-trust.json`).
 3. **03 · Núcleo Kernel Akore MG:** Confinamiento Fail-Closed con **Landlock, UserNS, cgroups v2 y bus AF_UNIX sin red** (`FROZEN_ALERT` con intervención humana obligatoria).
 
-## Inicio Rápido (30 Segundos)
+## Instalación en 1 Comando e Inicio Rápido (30s)
+
+```bash
+npm install github:KrypteraGP/Ethalys_sdk
+```
+
 
 - **Evaluar Intención:** `POST https://ethalys.com` (`Authorization: Bearer ek_...`)
 - **JWKS Público:** `GET https://ethalys.com`

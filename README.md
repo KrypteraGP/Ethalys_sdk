@@ -9,7 +9,12 @@ Deterministic, idempotent authorization gate protected out-of-the-box by a 3-lay
 2. **02 · Ethalys Deterministic Engine:** Idempotent policy rules for payments, transfers, and external tool sends with offline-verifiable receipts (`/.well-known/agent-trust.json`).
 3. **03 · Akore MG Kernel Core:** Fail-Closed execution isolation via **Landlock, UserNS, cgroups v2, and networkless AF_UNIX** (`FROZEN_ALERT` human review).
 
-## 30-Second Quickstart
+## 1-Command Install & 30-Second Quickstart
+
+```bash
+npm install github:KrypteraGP/Ethalys_sdk
+```
+
 
 - **Evaluate Intent:** `POST https://ethalys.com` (`Authorization: Bearer ek_...`)
 - **Public JWKS:** `GET https://ethalys.com`
