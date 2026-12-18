@@ -1,0 +1,9 @@
+{
+  "name": "@krypteragp/ethalys-sdk",
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Official zero-dependency SDK and offline verifier for Ethalys (EHRKAN PQC + Ethalys + Akore MG).",
+  "main": "./sdk/ethalys-client.mjs",
+  "scripts": { "test": "node --test" },
+  "license": "MIT"
+}
