@@ -104,7 +104,8 @@ Endpoints de la API Cubiertos
 
 • Evaluar Intención: POST https://ethalys.com (Authorization: Bearer ek_...)
 • Consultar Decisión: GET https://ethalys.com
-• Resolución de Revisión Humana: POST https://ethalys.com
+• Resolución de Revisión Humana: `POST https://ethalys.com{decision_id}/resolve` (o enlace 1-clic `/v1/reviews/email/{token}`)
+• Configurar Alertas por Entorno: `POST https://ethalys.com`
 • JWKS Público: GET https://ethalys.com
 • Llave Pública (Hex): GET https://ethalys.com
 Licencia MIT — Ethalys (ethalys.com).

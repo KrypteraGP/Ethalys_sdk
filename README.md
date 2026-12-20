@@ -103,10 +103,25 @@ const decision = await ethalys.evaluate({
 });
 ```
 
+
+### Per-Payment Cryptographic Binding (`intent_binding`) & Zero-Payload Alerts
+
+Every receipt returned by `/v1/evaluate` includes an `intent_binding` block signed with **Ed25519 over RFC 8785 (JCS)**, cryptographically binding `amount_cents`, `currency`, `beneficiary_hash`, `operation_id`, `decision_id`, and `expires_at_unix`. Altering even 1 cent invalidates the binding offline against `/.well-known/agent-trust.json`.
+
+You can also register a per-environment recipient email for instant `BLOCKED` notifications or 1-click human review links (`REVIEW_REQUIRED` / `FROZEN_ALERT`, single-use `HTTP 410 Gone` after consumption) under strict **Zero-Payload Retention** (zero prompts or amounts sent by email):
+
+```bash
+curl -X POST https://ethalys.com \
+  -H "Authorization: Bearer \$ETHALYS_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"alert_email": "security@yourcompany.com"}'
+```
+
 ### API Endpoints Covered
 * **Evaluate Intent:** `POST https://ethalys.com` (`Authorization: Bearer ek_...`)
 * **Get Decision:** `GET https://ethalys.com`
-* **Human Review Resolution:** `POST https://ethalys.com`
+* **Human Review Resolution:** `POST https://ethalys.com{decision_id}/resolve` (or 1-click email link `/v1/reviews/email/{token}`)
+* **Configure Environment Alerts:** `POST https://ethalys.com`
 * **Public JWKS:** `GET https://ethalys.com`
 * **Public Key (Hex):** `GET https://ethalys.com`
 
