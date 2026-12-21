@@ -86,6 +86,10 @@ npm install github:KrypteraGP/Ethalys_sdk
 
 ---
 
+### Evaluación Zero-Retention vs. Verificación 100% Offline
+* **Evaluación Efímera en RAM (`ETHALYS_KEY`):** Autentica metadatos estructurados de intención (`amount_cents`, `currency`, `beneficiary_hash`) evaluados en memoria volátil (`POST /v1/evaluate`) sin guardar prompts, tarjetas ni PII en disco (*Zero-Payload Retention*).
+* **Verificación de Recibos 100% Offline (`intent_binding` + `JWKS`):** Una vez emitido el recibo firmado (`ML-DSA-65 + Ed25519`), tu pasarela de pagos o backend valida la firma localmente con `node:crypto` (`verifyReceiptEd25519`) contra `/.well-known/agent-trust.json`—sin llamadas de red al ejecutar.
+
 ## Cliente JS/ESM Independiente y Verificador Offline
 
 También puedes importar directamente el cliente sin dependencias y el verificador offline de firmas Ed25519 en Node.js:
@@ -109,4 +113,3 @@ Endpoints de la API Cubiertos
 • JWKS Público: GET https://ethalys.com
 • Llave Pública (Hex): GET https://ethalys.com
 Licencia MIT — Ethalys (ethalys.com).
-EOF 

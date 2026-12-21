@@ -86,6 +86,10 @@ npm install github:KrypteraGP/Ethalys_sdk
 
 ---
 
+### Zero-Retention Evaluation vs. 100% Offline Verification
+* **Ephemeral In-RAM Evaluation (`ETHALYS_KEY`):** Authenticates structured intent metadata (`amount_cents`, `currency`, `beneficiary_hash`) evaluated in volatile RAM (`POST /v1/evaluate`) without storing prompts, card numbers, or PII on disk (*Zero-Payload Retention*).
+* **100% Offline Receipt Verification (`intent_binding` + `JWKS`):** Once signed (`ML-DSA-65 + Ed25519`), your payment gateway or backend validates the receipt locally via `node:crypto` (`verifyReceiptEd25519`) against `/.well-known/agent-trust.json`—zero network calls at execution time.
+
 ## Standalone JS/ESM SDK & Offline Verifier
 
 You can also import the zero-dependency client and Ed25519 offline receipt verifier directly in Node.js:
