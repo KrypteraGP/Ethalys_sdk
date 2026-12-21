@@ -13,6 +13,13 @@ Este servidor MCP proporciona a los agentes de IA (Claude Desktop, Cursor, Winds
 
 ---
 
+## Zero-Payload Retention vs. Verificación 100% Offline
+
+- **¿Qué sale de tu máquina (`ETHALYS_KEY`)?:** Solo viajan hashes criptográficos (`beneficiary_hash`, `operation_id`) y parámetros de regla (`amount`, `currency`) hacia `POST /v1/evaluate` en RAM volátil—nunca prompts, números de tarjeta, CLABEs ni PII (*Zero-Payload Retention*).
+- **Verificación de Recibos 100% Offline (`JWKS`):** Una vez emitido el recibo firmado (`ML-DSA-65 + Ed25519`), tu sistema ejecutor o API valida la firma localmente contra `/.well-known/agent-trust.json` sin llamadas de red al ejecutar.
+
+---
+
 ## Capacidades del Servidor MCP
 
 Este servidor implementa el **Model Context Protocol (`2024-11-05`)** sobre transporte `stdio`.

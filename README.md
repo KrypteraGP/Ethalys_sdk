@@ -13,6 +13,13 @@ This MCP server gives AI agents (Claude Desktop, Cursor, Windsurf, and custom MC
 
 ---
 
+## Zero-Payload Retention vs. 100% Offline Verification
+
+- **What Leaves Your Machine (`ETHALYS_KEY`):** Only cryptographic hashes (`beneficiary_hash`, `operation_id`) and rule parameters (`amount`, `currency`) travel to `POST /v1/evaluate` in volatile RAM—never raw prompts, card numbers, account numbers, or PII (*Zero-Payload Retention*).
+- **100% Offline Receipt Verification (`JWKS`):** Once the signed receipt (`ML-DSA-65 + Ed25519`) is issued, your payment executor or API validates the signature locally against `/.well-known/agent-trust.json` with zero network calls at execution time.
+
+---
+
 ## MCP Server Capabilities
 
 This server implements the **Model Context Protocol (`2024-11-05`)** over `stdio`.
